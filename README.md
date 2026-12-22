@@ -27,8 +27,8 @@ admin panel.
    composer install
    ```
 
-4. Review [BACKEND_TEST_REPORT.md](BACKEND_TEST_REPORT.md), back up any existing
-   database, and get approval before applying pending migrations:
+4. Back up any existing database and review pending migrations before applying
+   them:
 
    ```sh
    php artisan migrate
@@ -54,9 +54,6 @@ price, SKU, stock, category, or brand data for existing products.
 Use [product_commercial_data_template.csv](database/templates/product_commercial_data_template.csv)
 to prepare official product data. Blank fields are intentionally not imported;
 review and approve completed values before any database update.
-
-The current database and pending migration state are recorded in
-[BACKEND_TEST_REPORT.md](BACKEND_TEST_REPORT.md).
 
 ## Run the application
 
@@ -135,11 +132,3 @@ Order email notifications are optional. If `ICE_ORDER_EMAIL` is configured, the
 application attempts to notify the shop after saving the order; notification
 transport failures do not roll back an order. The example configuration uses
 the log mailer and does not send email to an external recipient.
-
-## Project documentation
-
-- [Backend handoff and route overview](BACKEND_NOTE.md)
-- [Frontend/backend audit](FRONTEND_BACKEND_AUDIT.md)
-- [Integration plan](INTEGRATION_PLAN.md)
-- [Current test and environment status](BACKEND_TEST_REPORT.md)
-- [Prompt 12 acceptance report](PROMPT_12_ACCEPTANCE_REPORT.md)
