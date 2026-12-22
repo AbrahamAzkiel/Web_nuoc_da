@@ -1,0 +1,12 @@
+id,name,slug,price,sale_price,sku,quantity,category,brand,is_active,pricing_note,availability_note
+1,Nước Đá Vuông,nuoc-da-vuong,40000.00,35000.00,,,Đá viên,Sài Gòn ICE,active,,Sẵn hàng (Sản xuất 24/7)
+2,Nước Đá Xay,nuoc-da-xay,25000.00,23000.00,,,Đá viên,Sài Gòn ICE,active,,Sẵn hàng (Sản xuất 24/7)
+3,Nước Đá Bốn,nuoc-da-bon,25000.00,22000.00,,,Đá viên,Sài Gòn ICE,active,,Sẵn hàng (Sản xuất 24/7)
+4,Nước Đá Tám Tinh Khiết,nuoc-da-tam,,,,,Đá viên,Sài Gòn ICE,active,"Giá thay đổi theo quy cách bao 10–20 kg. Mức giá được cung cấp: giá gốc 25.000đ, giá khuyến mãi 22.000đ; cần xác nhận mức giá áp dụng cho từng quy cách trước khi đặt hàng.",Sẵn hàng (Sản xuất 24/7)
+5,Nước Đá Mi,nuoc-da-mi,25000.00,22000.00,,,Đá viên,Sài Gòn ICE,active,,Sẵn hàng (Sản xuất 24/7)
+6,Nước Đá Bào,nuoc-da-bao,,,,,Nước đá sạch,Sài Gòn ICE,active,Liên hệ báo giá,Sẵn hàng (Sản xuất 24/7)
+7,Nước Đá Bi,nuoc-da-bi,,,,,Đá viên,Sài Gòn ICE,active,Giá tham khảo trong khoảng 18.000–25.000đ. Vui lòng liên hệ để xác nhận giá; không cấu hình một mức giá cố định cho đặt trực tuyến.,Sẵn hàng (Sản xuất 24/7)
+8,Đá Lạnh Dạng Cây,da-lanh-dang-cay,,,,,Đá cây,Sài Gòn ICE,active,Liên hệ báo giá,Sẵn hàng (Sản xuất 24/7)
+9,Nước Đá Bi 168 Túi 15KG,nuoc-da-bi-tui-15kg,,,,,Đá đóng túi,Sài Gòn ICE,active,Liên hệ báo giá,Sẵn hàng (Sản xuất 24/7)
+10,Nước Đá Mi 168 Túi 2KG,nuoc-da-mi-tui-2kg,,,,,Đá đóng túi,Sài Gòn ICE,active,Liên hệ báo giá,Sẵn hàng (Sản xuất 24/7)
+11,Nước Đá Mi 168 Túi 5KG,nuoc-da-mi-tui-5kg,,,,,Đá đóng túi,Sài Gòn ICE,active,Liên hệ báo giá,Sẵn hàng (Sản xuất 24/7)
