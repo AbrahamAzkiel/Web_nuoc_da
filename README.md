@@ -7,7 +7,7 @@ admin panel.
 
 ## Requirements
 
-- PHP 8.3 or later with `ext-intl`
+- PHP 8.4 or later with `ext-intl`, `ext-zip` and `ext-pdo_mysql`
 - Composer
 - MySQL
 - Node.js and npm for Vite assets
@@ -81,7 +81,7 @@ for reproducible installs. A successful build creates
 ## Deploy to a PHP host
 
 GitHub stores the source code but does not run Laravel; GitHub Pages cannot host
-the PHP application. Deploy this repository to a PHP 8.3+ host with MySQL and
+the PHP application. Deploy this repository to a PHP 8.4+ host with MySQL and
 configure the web server document root to the project's `public/` directory.
 
 For each release:
