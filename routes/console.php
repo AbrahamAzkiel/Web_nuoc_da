@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\CompanyProfile;
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -37,3 +38,13 @@ Artisan::command('admin:revoke {email}', function (string $email): int {
 
     return 0;
 })->purpose('Revoke Filament admin access from a user');
+
+// Run before each deploy: fills a new database with the starting content, and
+// never overwrites a database that already has a company profile.
+Artisan::command('app:seed-if-empty', function () {
+    if (CompanyProfile::query()->exists()) {
+        return 0;
+    }
+
+    return $this->call('db:seed', ['--force' => true]);
+})->purpose('Seed the database only when it is empty');
