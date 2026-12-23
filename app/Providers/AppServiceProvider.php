@@ -69,12 +69,14 @@ class AppServiceProvider extends ServiceProvider
     public function logLongRequests()
     {
         DB::listen(function ($query) {
-            if ($query->time > 100) {
-                logger()
-                    ->channel('telegram')
-                    ->debug("🛠 Need fix SQL 👨🏾‍🔧🔧 \n Query longer then 1ms:  . $query->sql, $query->bindings");
-            }
-        });
+    if ($query->time > 100) {
+        logger()->debug('Slow SQL query', [
+            'time_ms' => $query->time,
+            'sql' => $query->sql,
+            'bindings' => $query->bindings,
+        ]);
+    }
+});
 
         app(Kernel::class)->whenRequestLifecycleIsLongerThan(
             CarbonInterval::seconds(4),
