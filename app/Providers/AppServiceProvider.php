@@ -78,13 +78,14 @@ class AppServiceProvider extends ServiceProvider
     }
 });
 
-        app(Kernel::class)->whenRequestLifecycleIsLongerThan(
-            CarbonInterval::seconds(4),
-            function () {
-                logger()->channel('telegram')
-                    ->debug("⚙️ Need fix Request 👨🏾‍🔧🔧 \n Long term query: " . request()->url());
-            }
-        );
+       app(Kernel::class)->whenRequestLifecycleIsLongerThan(
+    CarbonInterval::seconds(4),
+    function () {
+        logger()->debug('Slow request', [
+            'url' => request()->url(),
+        ]);
+    }
+);
     }
 
     private function classesBinding()
