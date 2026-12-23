@@ -6,6 +6,10 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "ext-intl": "*",
+        "ext-zip": "*",
+        "ext-exif": "*",
+        "ext-pdo_mysql": "*",
         "codewithdennis/filament-select-tree": "^3.1",
         "efureev/laravel-trees": "^5.0",
         "elasticsearch/elasticsearch": "^8.13",
