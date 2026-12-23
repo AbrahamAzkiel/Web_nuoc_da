@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\View;
 use App\Repositories\CartRepository;
 use App\Repositories\CategoryRepository;
 use App\Repositories\FavoriteProductsRepository;
+use Illuminate\Support\Facades\URL;
 
 /** Đăng ký các thiết lập và liên kết dịch vụ dùng chung trong ứng dụng. */
 class AppServiceProvider extends ServiceProvider
