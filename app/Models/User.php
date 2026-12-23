@@ -51,6 +51,19 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessAdminPanel(): bool
     {
-        return $this->hasRole(['super admin', 'admin', 'writer', 'manager']);
+        if ($this->hasRole(['super admin', 'admin'])) {
+            return true;
+        }
+
+        return $this->hasAnyRole(['writer', 'manager'])
+            && $this->hasAnyPermission([
+                'view any products',
+                'view any categories',
+                'view any brands',
+                'view any attributes',
+                'view any labels',
+                'view any sliders',
+                'view any quick orders',
+            ]);
     }
 }

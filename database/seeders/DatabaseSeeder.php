@@ -6,13 +6,18 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
-        // Tạo quyền/tài khoản mẫu và catalog nước đá; seeder sản phẩm thể thao cũ không được gọi tại đây.
-        $this->call([
+        $seeders = [
             RolePermissionSeeder::class,
-            UserSeeder::class,
             IceShopCatalogSeeder::class,
-        ]);
+        ];
+
+        if (app()->environment(['local', 'testing'])) {
+            $seeders[] = UserSeeder::class;
+        }
+
+        // Tài khoản mẫu chỉ được tạo trong môi trường phát triển và kiểm thử.
+        $this->call($seeders);
     }
 }

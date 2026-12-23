@@ -43,7 +43,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Gate::before(function (User $user, string $ability) {
-            return $user->hasRole('super admin') ? true : null;
+            return $user->hasRole(['super admin', 'admin']) ? true : null;
         });
 
         JsonResource::withoutWrapping();

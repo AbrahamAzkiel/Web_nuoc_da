@@ -2,8 +2,8 @@
 
 namespace App\Services\Telegram;
 
-use App\Services\Telegram\Exceptions\TelegramBotApiException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /** Gửi thông báo văn bản đến Telegram Bot, dùng cho ghi log/sự kiện hệ thống. */
@@ -11,11 +11,14 @@ class TelegramBotApi
 {
     public const HOST = 'https://api.telegram.org/bot';
 
-    /**
-     * @throws TelegramBotApiException
-     */
     public static function sendMessage(string $token, int $chatId, string $text): bool
     {
+        $token = trim($token);
+
+        if ($token === '' || $chatId === 0) {
+            return false;
+        }
+
         $text = (str($text))
             ->replace("<", "&lt")
             ->replace(">", "&gt")
@@ -33,7 +36,9 @@ class TelegramBotApi
 
             return $response['ok'] ?? false;
         } catch (Throwable $e) {
-            report(new TelegramBotApiException($e->getMessage()));
+            Log::channel('single')->error('Failed to send Telegram message.', [
+                'exception' => $e::class,
+            ]);
 
             return false;
         }

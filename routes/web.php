@@ -19,7 +19,7 @@ Route::post('/dat-hang-nhanh', [QuickOrderController::class, 'store'])->name('qu
 // Các trang cửa hàng được thêm tiền tố ngôn ngữ và chuyển ngôn ngữ tự động.
 Route::group([
     'prefix' => LaravelLocalization::setLocale(),
-    'middleware' => ['localizationRedirect']
+    'middleware' => ['localeSessionRedirect', 'localizationRedirect', 'localeViewPath']
 ], function () {
     Route::controller(CatalogController::class)->group(function () {
         Route::get('catalog-load-more/{category}', 'loadMore')->name('catalog-load-more');
